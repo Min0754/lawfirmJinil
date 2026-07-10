@@ -1,0 +1,24 @@
+[
+  {
+    "id": "default-personal-rehab",
+    "category": "개인회생",
+    "title": "급여소득자 개인회생 인가",
+    "summary": "반복적인 생활비 부족과 채무 부담으로 어려움을 겪던 의뢰인의 소득, 부양가족, 재산 상황을 정리한 사례입니다.",
+    "issue": "소득 안정성 및 변제 가능성 소명",
+    "solution": "월 소득과 필수 지출, 부양가족 자료를 정리하고 변제계획안을 보완했습니다.",
+    "result": "개인회생 변제계획 인가",
+    "writtenDate": "2026-07-09",
+    "isPublic": true
+  },
+  {
+    "id": "default-corporate-bankruptcy",
+    "category": "법인파산",
+    "title": "영업 중단 법인 파산 절차 진행",
+    "summary": "영업 중단 이후 채권자 대응이 필요한 법인의 자산과 채무를 검토한 사례입니다.",
+    "issue": "법인 재산 정리 및 채권자 대응",
+    "solution": "잔여 자산, 채무 관계, 대표자 관련 리스크를 함께 점검해 절차 진행 자료를 정리했습니다.",
+    "result": "법인파산 신청 및 절차 대응",
+    "writtenDate": "2026-07-09",
+    "isPublic": true
+  }
+]

@@ -1,0 +1,313 @@
+.container {
+  width: min(100% - 32px, var(--max-width));
+  margin: 0 auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 10px 0;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+nav {
+  width: 100%;
+}
+
+nav > ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.hero {
+  padding: 92px 0 72px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: var(--space-10);
+  align-items: stretch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+section.section {
+  padding: 72px 0;
+  scroll-margin-top: 96px;
+}
+
+.about-grid,
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.success-case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.case-toolbar,
+.admin-actions,
+.admin-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.case-toolbar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-form,
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lawyer-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  overflow: hidden;
+}
+
+.map-links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-inner {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-card.contact-card-simple {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 32px 28px;
+}
+
+.contact-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.contact-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-form-wrap.diagnosis-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.diagnosis-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.diagnosis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+.submit-row {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .about-grid,
+  .location-grid,
+  .lawyer-card,
+  .practice-grid,
+  .success-case-grid,
+  .admin-layout,
+  .diagnosis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lawyer-photo {
+    min-height: 240px;
+  }
+
+  nav > ul {
+    justify-content: flex-start;
+  }
+
+  .diagnosis-form .form-group.full-width {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 24px, var(--max-width));
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+
+  .brand {
+    gap: 10px;
+    width: auto;
+    min-height: 40px;
+  }
+
+  .brand-logo-wrap {
+    max-width: 140px;
+    min-width: 84px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+
+  nav {
+    display: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 8px 0 4px;
+  }
+
+  nav.is-open {
+    display: block;
+  }
+
+  nav > ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero {
+    padding: 40px 0 36px;
+  }
+
+  .section.section {
+    padding: 46px 0;
+  }
+
+  .hero-actions,
+  .map-links,
+  .contact-actions,
+  .case-toolbar,
+  .admin-actions,
+  .admin-case-actions,
+  .submit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .map-links .btn,
+  .contact-actions .btn,
+  .case-toolbar .btn,
+  .admin-actions .btn,
+  .admin-case-actions .btn,
+  .submit-row .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .radio-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .lawyer-photo {
+    min-height: 180px;
+  }
+}

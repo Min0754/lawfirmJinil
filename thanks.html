@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>상담신청 완료 | 법무법인 진일</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --bg-layer: radial-gradient(circle at top, rgba(24, 61, 99, 0.10), transparent 36%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(24, 61, 99, 0.08);
+      --text: #1f2430;
+      --muted: #616875;
+      --primary: #183d63;
+      --primary-hover: #102f4d;
+      --primary-soft: rgba(24, 61, 99, 0.08);
+      --shadow:
+        0 24px 60px rgba(15, 23, 42, 0.10),
+        0 10px 24px rgba(15, 23, 42, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-layer), var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .page-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 760px);
+      padding: clamp(40px, 6vw, 64px) clamp(24px, 5vw, 42px);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      text-align: center;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, #183d63 0%, #315d88 100%);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .status-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2f6ea2;
+      box-shadow: 0 0 0 6px rgba(47, 110, 162, 0.10);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.24;
+      letter-spacing: -0.04em;
+      color: var(--primary);
+    }
+
+    .lead {
+      margin: 0;
+      font-size: clamp(17px, 2.4vw, 21px);
+      color: var(--muted);
+    }
+
+    .lead + .lead {
+      margin-top: 4px;
+    }
+
+    .notice {
+      margin: 28px auto 0;
+      max-width: 560px;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(24, 61, 99, 0.045);
+      color: #505866;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 190px;
+      min-height: 54px;
+      padding: 14px 30px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(180deg, #234d79 0%, #183d63 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 24px rgba(24, 61, 99, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #1d446c 0%, #102f4d 100%);
+      box-shadow: 0 16px 30px rgba(24, 61, 99, 0.24);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(24, 61, 99, 0.22);
+      outline-offset: 4px;
+    }
+
+    .helper {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #7a818d;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        border-radius: 22px;
+        padding: 36px 22px;
+      }
+
+      .notice {
+        font-size: 14px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap" id="pageWrap">
+    <main class="card" aria-labelledby="thanks-title">
+      <div class="status-badge">접수 완료</div>
+      <h1 id="thanks-title">상담신청이 접수되었습니다.</h1>
+      <p class="lead">작성해 주신 내용이 정상적으로 전달되었습니다.</p>
+      <p class="lead">확인 후 순차적으로 연락드리겠습니다.</p>
+
+      <div class="notice">
+        접수 순서에 따라 담당자가 내용을 검토한 뒤 안내드리며,
+        추가 확인이 필요한 경우 기재해 주신 연락처로 연락드릴 수 있습니다.
+      </div>
+
+      <div class="actions">
+        <a href="./index.html" class="btn">홈으로 돌아가기</a>
+      </div>
+
+      <p class="helper">보다 정확한 상담을 위해 접수 내용을 순차적으로 확인하고 있습니다.</p>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const pageWrap = document.getElementById('pageWrap');
+
+      Array.from(document.body.childNodes).forEach((node) => {
+        const isTextNode = node.nodeType === Node.TEXT_NODE;
+        const hasVisibleText = isTextNode && node.textContent.trim() !== '';
+
+        if (hasVisibleText) {
+          node.remove();
+        }
+      });
+
+      Array.from(document.body.children).forEach((el) => {
+        if (el !== pageWrap && el.tagName !== 'SCRIPT') {
+          const text = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+          if (
+            text === '2) thanks.html xml' ||
+            text === '2) thanks.html.xml' ||
+            text === 'thanks.html xml' ||
+            text === 'thanks.html.xml'
+          ) {
+            el.remove();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
